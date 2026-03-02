@@ -15,7 +15,7 @@ apk add cfdisk btrfs-progs
 
 # partition 1 512M EFI System
 # partition 2 * Linux filesystem
-cfdisk
+cfdisk $device
 
 modprobe -a vfat btrfs
 
@@ -47,5 +47,5 @@ mount $efi /mnt/boot
 setup-disk -m sys /mnt
 
 btrfs filesystem mkswapfile --size $swap_size /mnt/swapfile
-echo "/swapfile none swap defaults 0 0" >> /mnt/etc/fstab
+echo "/swapfile none swap defaults 0 0" >>/mnt/etc/fstab
 chroot /mnt rc-update add swap boot
